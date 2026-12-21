@@ -1,0 +1,16 @@
+title: User Added To Local Administrators Group
+id: 6f1c1a52-3f0e-4b9a-8d2a-0c1e5f7a1002
+status: experimental
+description: Detects net.exe adding an account to the local Administrators group.
+author: David Harris
+date: 2026/12/21
+tags: [attack.persistence, attack.privilege_escalation, attack.t1098]
+logsource: {category: process_creation, product: windows}
+detection:
+  selection_img:
+    Image|endswith: ['\net.exe', '\net1.exe']
+  selection_cli:
+    CommandLine|contains|all: ['localgroup', 'administrators', '/add']
+  condition: selection_img and selection_cli
+falsepositives: [Legitimate IT administration]
+level: high
