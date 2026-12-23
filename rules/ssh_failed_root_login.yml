@@ -1,0 +1,14 @@
+title: SSH Failed Login For Root
+id: 6f1c1a52-3f0e-4b9a-8d2a-0c1e5f7a1003
+status: experimental
+description: Detects failed SSH password attempts against the root account, typical of brute force.
+author: David Harris
+date: 2026/12/23
+tags: [attack.credential_access, attack.t1110.001]
+logsource: {product: linux, service: auth}
+detection:
+  selection:
+    message|contains|all: ['Failed password for root']
+  condition: selection
+falsepositives: [Mistyped password by an administrator]
+level: medium
