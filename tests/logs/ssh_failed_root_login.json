@@ -1,0 +1,12 @@
+{
+  "should_match": [
+    {
+      "message": "sshd[812]: Failed password for root from 203.0.113.9 port 4422 ssh2"
+    }
+  ],
+  "should_not_match": [
+    {
+      "message": "sshd[812]: Accepted password for alice from 198.51.100.4 port 5001 ssh2"
+    }
+  ]
+}
